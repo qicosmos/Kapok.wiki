@@ -1,6 +1,6 @@
 
 Kapok FAQ
-1.Kapok的特点
+# 1.Kapok的特点
 简单，易用，header-only，只需要引用Kapok.hpp即可，高效，初步测试性能超过messagepack十倍。
 它是纯c++11实现，因此需要支持C++11的编译器。
 
@@ -51,7 +51,7 @@ Kapok除了不支持指针之外所有的对象都支持，支持结构体的无
 
 5.Kapok是如何实现序列化/反序列化的
 Kapok的最底层是用到了rapidjson, 用它来实现对基本类型的序列化，对它做了一个简单的封装以便供上层使用，上面层就是序列化\反序列化实现层，主要是实现对对象元信息的解析和自动化的打包和解包。下面是Kapok序列化的一个示意图：
-![](http://naotu.baidu.com/edit.html)
+![](http://purecpp.org/wp-content/uploads/2015/04/序列化对象.png)
 
 6.Kapok的性能如何
 初步测试对一个tuple进行序列化/反序列化一万次，发现Kapok的耗时仅为messagepack的十分之一左右。
