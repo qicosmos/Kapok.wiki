@@ -10,13 +10,13 @@
 //序列化  
 Serializer sr;  
 auto tp = std::make_tuple(10, 12, string("test"));
-sr.Serialize(tp, "tuple");
+sr.Serialize(tp);
 
 //反序列化
 DeSerializer dr;
 std::tuple<int, int, string> p;
 dr.Parse(sr.GetString());
-dr.Deserialize(p, "tuple");
+dr.Deserialize(p);
 ```
 看起来是不是很简单！
 再看一个序列化一个自定义对象的例子。
@@ -33,13 +33,13 @@ struct Person
 Person p = { 18, "bb", "aa" };
 //序列化
 Serializer sr;
-sr.Serialize(p, "Person");
+sr.Serialize(p);
 
 //反序列化
 DeSerializer dr;
 Person person;
 dr.Parse(sr.GetString());
-dr.Deserialize(person, "Person");
+dr.Deserialize(person);
 ```
 一样的很简单，结构这里需要一个宏定义META，这个META的作用就是获取对象的元信息，有了这个元信息我们就可以很方便的实现序列化和反序列化了。
 
